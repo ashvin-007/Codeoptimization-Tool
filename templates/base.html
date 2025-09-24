@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}AI Code Optimizer{% endblock %}</title>
+  
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* Placeholder color for dark theme */
+    .code-input::placeholder {
+      color: #aaa;
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="bg-gray-900 text-white font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-gray-800 shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="{% url 'home' %}" class="text-2xl font-bold text-blue-400 hover:text-blue-500 transition duration-300">AI Code Optimizer</a>
+      <ul class="flex items-center space-x-6">
+        <li><a href="{% url 'home' %}" class="hover:text-blue-400 transition duration-300">Home</a></li>
+        <li><a href="{% url 'optimization' %}" class="hover:text-blue-400 transition duration-300">Try Optimizer</a></li>
+        <li><a href="{% url 'history' %}" class="hover:text-blue-400 transition duration-300">History</a></li>
+
+        {% if user.is_authenticated %}
+        <li>
+          <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-semibold px-4 py-2 rounded-lg transition duration-300">Logout</button>
+          </form>
+        </li>
+        {% else %}
+        <li>
+          <a href="{% url 'register' %}" class="bg-blue-500 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg transition duration-300">Register</a>
+        </li>
+        <li>
+          <a href="{% url 'login' %}" class="bg-green-500 hover:bg-green-600 text-white font-semibold px-4 py-2 rounded-lg transition duration-300">Login</a>
+        </li>
+        {% endif %}
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-10">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-center py-6 text-gray-400 text-sm hover:text-white transition duration-300">
+    <p>© 2025 AI Code Optimizer. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

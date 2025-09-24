@@ -3,9 +3,12 @@ from .forms import codeReviewForm
 from .utils import optimize_code
 from .models import *
 from django.contrib.auth.decorators import login_required
+from django.core.paginator import Paginator
 
-@login_required
 def home(request):
+    return render(request, "home.html")
+@login_required
+def optimization(request):
     # print(request.user.free_access_count)
 
     optimized = None
@@ -35,4 +38,19 @@ def home(request):
     else:
         form = codeReviewForm()
 
-    return render(request, 'home.html', {'form': form, 'optimized': optimized})
+    return render(request, 'optimization.html', {'form': form, 'optimized': optimized})
+@login_required
+def history(request,):
+    hist=CodeReview.objects.filter(user=request.user).order_by('-created_at')
+    paginator=Paginator(hist,5)
+    page_number=request.GET.get('page')
+    hist = paginator.get_page(page_number)
+
+    return render(request,"history.html",{'hist':hist})
+
+@login_required
+def delete_history(request,pk):
+    delete_hist=CodeReview.objects.get(pk=pk,user=request.user)
+    delete_hist.delete()
+    return redirect('history')
+    

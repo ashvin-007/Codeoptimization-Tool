@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% load widget_tweaks %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-12 px-6">
+  
+  <!-- Header -->
+  <div class="text-center mb-10">
+    <h1 class="text-4xl md:text-5xl font-extrabold text-blue-400 mb-3 animate-fadeIn">
+      🤖 Code Review & Optimization
+    </h1>
+    <p class="text-gray-300 text-lg md:text-xl animate-fadeIn delay-200">
+      Paste your code and let AI suggest improvements, best practices, and fixes.
+    </p>
+  </div>
+
+  <!-- Card -->
+  <div class="bg-gray-800 shadow-lg rounded-2xl p-8">
+    
+    <!-- Form -->
+    <form method="post" class="space-y-4">
+      {% csrf_token %}
+      <div>
+        {{ form.question|add_class:"w-full p-3 bg-gray-900 text-gray-100 rounded-lg border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-400" }}
+      </div>
+      <div class="text-center">
+        <button type="submit" class="px-6 py-3 bg-blue-500 hover:bg-blue-600 text-white font-semibold rounded-xl shadow-lg transition transform hover:-translate-y-1 hover:scale-105">
+          🚀 Optimize
+        </button>
+      </div>
+    </form>
+
+    <!-- AI Response -->
+    {% if optimized %}
+    <div class="mt-8">
+      <h4 class="text-green-400 font-bold text-xl mb-3">✅ AI Suggestions</h4>
+      <div class="bg-gray-900 text-gray-100 p-4 rounded-xl shadow-md overflow-auto whitespace-pre-wrap max-h-96 font-mono">
+        {{ optimized }}
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</div>
+
+<!-- Optional Animations -->
+<style>
+  @keyframes fadeIn {
+    0% {opacity: 0; transform: translateY(20px);}
+    100% {opacity: 1; transform: translateY(0);}
+  }
+  .animate-fadeIn { animation: fadeIn 1s ease forwards; }
+  .delay-200 { animation-delay: 0.2s; }
+</style>
+
+{% endblock %}

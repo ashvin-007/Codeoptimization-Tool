@@ -6,5 +6,13 @@ class codeReviewForm(forms.ModelForm):
         model = CodeReview
         fields = ['question']
         widgets = {
-            'question': forms.Textarea(attrs={'rows': 10, 'cols': 80, 'placeholder': 'Ask your question or paste code to optimize...'})
+           'question': forms.Textarea(attrs={
+                'rows': 12,
+                'class': 'form-control code-input bg-dark text-light border rounded-3',
+                'placeholder': '💡 Paste your code or ask a question for optimization...'
+            })}
+        labels = {
+            'question': ''
         }
+
+
